@@ -186,11 +186,12 @@ async function search(target, view = true, focusMap = false) {
     if (map && view) {
       area.clearLayers();
       if (selected?.centre) {
-        const circle = window.L.circle(selected.centre, {
-          radius: Number(byId('radius').value) * 1000, color: '#8edcff', weight: 2,
-          fillOpacity: .04, interactive: false,
+        const centre = window.L.latLng(selected.centre);
+        const radius = Number(byId('radius').value) * 1000;
+        map.fitBounds(centre.toBounds(radius * 2), { padding: [18, 18], maxZoom: 11 });
+        window.L.circle(centre, {
+          radius, color: '#8edcff', weight: 2, fillOpacity: .04, interactive: false,
         }).addTo(area);
-        map.fitBounds(circle.getBounds(), { padding: [18, 18], maxZoom: 11 });
       } else if (selected?.id && matches.length) {
         map.setView(matches[0].row.slice(1, 3), 11);
         showDetail(matches[0]);
