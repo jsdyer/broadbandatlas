@@ -17,11 +17,11 @@ header { border-bottom: 1px solid var(--line); }
 nav { min-height: 60px; display: flex; align-items: center; justify-content: space-between; }
 nav a { text-decoration: none; font-weight: 700; }
 .intro {
-  padding: 45px 0 24px;
+  padding: clamp(24px,4vw,40px) 0 18px;
   background: radial-gradient(ellipse at 45% -22%, #163d49 0%, transparent 65%);
 }
 h1, h2, h3, h4, p { margin: 0; }
-h1 { font-size: clamp(2.7rem, 7vw, 5.6rem); line-height: .99; letter-spacing: -.06em; }
+h1 { font-size: clamp(2.45rem, 6vw, 4.8rem); line-height: .99; letter-spacing: -.06em; }
 h1 span { color: var(--accent); }
 .intro p { margin-top: 14px; max-width: 670px; line-height: 1.55; }
 .small, .notice { color: var(--muted); font-size: .86rem; }
@@ -139,3 +139,6 @@ footer { padding: 16px 0 28px; border-top: 1px solid var(--line); display: flex;
 .filter-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr)); gap: 13px; margin-top: 12px; }
 .map-hint { padding: 10px 14px 0; font-size: .9rem; }
 #map-title, #location { scroll-margin-top: 12px; }
+
+.area-examples button { text-align: left; }
+.example-result { display: block; color: var(--muted); font-size: .8rem; margin-top: .25rem; }

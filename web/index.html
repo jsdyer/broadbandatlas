@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="description" content="Explore Canadian broadband availability, provider technologies, and project areas together.">
-  <title>Canadian Broadband Coverage Map · CoolCode</title>
+  <meta name="description" content="Search ISED’s Canadian internet coverage map by community. See estimated 50/10 Mbps household coverage, listed providers and broadband projects in your area.">
+  <title>Canadian internet coverage map by community | Broadband Atlas</title>
   <link rel="stylesheet" href="./leaflet.css">
   <link rel="stylesheet" href="./style.css">
   <script defer src="./leaflet.js"></script>
@@ -16,15 +16,16 @@
 <header><nav aria-label="Site"><a href="https://coolcode.ca/"><strong>&gt;_</strong> CoolCode</a><a href="https://github.com/jsdyer/broadbandatlas">Source ↗</a></nav></header>
 <main>
   <section class="intro">
-    <h1>Canadian broadband <span>coverage</span></h1>
-    <p>Choose a community to see estimated household internet coverage, listed providers and broadband projects. Select a grid cell for its local record.</p>
-    <p id="vintage" class="small">Loading snapshot dates…</p>
+    <h1>Canadian internet <span>coverage map</span></h1>
+    <p>Search a community to see listed providers and the share of households where 50 Mbps download and 10 Mbps upload are available. ISED estimates coverage for 25 km² grid cells. Check with providers for service at a specific address.</p>
+    <p id="vintage" class="small">{{SNAPSHOT_SCOPE}}</p>
   </section>
   <form id="search" class="panel filters" aria-label="Broadband search">
+    <noscript><p>Enable JavaScript to search the map or open the <a href="https://open.canada.ca/data/en/dataset/00a331db-121b-445d-b119-35dbbe3eedd9">ISED broadband dataset</a>.</p></noscript>
     <fieldset id="controls" disabled>
       <div class="actions area-examples" role="group" aria-label="Explore a community">
-        <button type="button" id="langley">Explore Langley, BC</button>
-        <button type="button" id="halifax">Explore Halifax, NS</button>
+        <button type="button" id="langley">Explore Langley, BC<span class="example-result">{{LANGLEY_RESULT}}</span></button>
+        <button type="button" id="halifax">Explore Halifax, NS<span class="example-result">{{HALIFAX_RESULT}}</span></button>
       </div>
       <label>Province or territory<select id="region"></select></label>
       <label>Community, coordinates or grid ID<input id="location" type="search" placeholder="Halifax or 44.65, -63.58" autocomplete="off" maxlength="100" list="places"><datalist id="places"></datalist></label>

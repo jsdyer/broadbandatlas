@@ -413,7 +413,6 @@ try {
     if ([...field.options].some(item => item.value === params.get(key))) field.value = params.get(key);
   }
   byId('filter-options').open = ['coverage', 'tech', 'fund'].some(key => byId(key).value !== '');
-  byId('vintage').textContent = `Coverage archive ${manifest.coverageDate} · Grid archive ${manifest.gridDate} · Snapshot built ${manifest.built}`;
   byId('controls').disabled = false;
   startMap();
   let target = null;

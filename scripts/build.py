@@ -6,6 +6,7 @@ from contextlib import contextmanager
 import csv
 from datetime import date
 import hashlib
+from html import escape
 import io
 import json
 import math
@@ -159,6 +160,28 @@ def index_data(coverage, grid, output):
     print(f'{len(records):,} grid cells; {len(communities):,} places; {len(services):,} provider and technology pairings')
 
 
+def render_landing(output):
+    data = output / 'data'
+    index = json.loads((data / 'index.json').read_text())
+    regions = [region for region in index['regions'] if region[2]]
+    total = sum(region[2] for region in regions)
+    scope = (f"{total:,} mapped cells across {len(regions)} provinces and territories. "
+             f"Coverage archive {index['coverageDate']} · Grid archive {index['gridDate']}.")
+    page = output / 'index.html'
+    markup = page.read_text().replace('{{SNAPSHOT_SCOPE}}', escape(scope))
+    # These published grid cells are near the two community shortcuts.
+    for label, cell_id in [('LANGLEY', 'BC49101227'), ('HALIFAX', 'NS44630636')]:
+        rows = json.loads((data / f'{cell_id[:2]}.json').read_text())
+        cell = next((row for row in rows if row[0] == cell_id), None)
+        result = ''
+        if cell is not None:
+            providers = {index['services'][pair][0] for pair in cell[5]}
+            count = len(providers)
+            result = f'{count} listed provider{"s" if count != 1 else ""} in grid {cell_id}'
+        markup = markup.replace('{{' + label + '_RESULT}}', escape(result))
+    page.write_text(markup)
+
+
 def vendor(path, output):
     if hashlib.sha512(path.read_bytes()).hexdigest() != LEAFLET_SHA512:
         raise ValueError('Unexpected Leaflet package checksum')
@@ -198,6 +221,7 @@ def main():
         (output / 'data').mkdir()
         with ZipFile(inputs[0]) as coverage, ZipFile(inputs[1]) as grid:
             index_data(coverage, grid, output / 'data')
+        render_landing(output)
         vendor(inputs[2], output)
         if options.output.exists():
             shutil.rmtree(options.output)
