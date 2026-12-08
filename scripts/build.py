@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Join ISED broadband coverage, provider and funding records to the Canadian grid."""
 import argparse
+from editions import publish
 from collections import defaultdict
 from contextlib import contextmanager
 import csv
@@ -202,6 +203,7 @@ def main():
     cli.add_argument('--grid', type=Path)
     cli.add_argument('--leaflet', type=Path)
     cli.add_argument('--output', type=Path, default=ROOT / 'dist')
+    cli.add_argument('--retain', action='store_true', help='Save a new verified map edition')
     options = cli.parse_args()
     options.output.parent.mkdir(parents=True, exist_ok=True)
     with tempfile.TemporaryDirectory(prefix='broadband-', dir=options.output.parent) as folder:
@@ -221,6 +223,7 @@ def main():
         (output / 'data').mkdir()
         with ZipFile(inputs[0]) as coverage, ZipFile(inputs[1]) as grid:
             index_data(coverage, grid, output / 'data')
+        publish(output / 'data', ROOT / 'history', options.retain, inputs[0])
         render_landing(output)
         vendor(inputs[2], output)
         if options.output.exists():

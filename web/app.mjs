@@ -333,7 +333,20 @@ function showDetail(hit) {
   const reportButton = el('button', 'Report from this grid centre');
   reportButton.type = 'button';
   reportButton.addEventListener('click', () => openReport(row));
-  byId('detail').replaceChildren(heading, facts, el('h4', 'Provider technologies'),
+  const timeline=el('div','Reading map history…');
+  const file=row[0].slice(0,2)+'-history';
+  read(file).then(({editions,rows})=>{
+    const values=rows[row[0]];
+    timeline.replaceChildren(el('h4','Reported 50/10 coverage over time'));
+    values.forEach((v,i)=>{
+      const e=editions[i],line=el('p',e.date+' · '+(v==='absent'?'Cell absent':BANDS[v??5])+' · saved '+e.observed.slice(0,10));
+      line.style.borderLeft='0.6rem solid '+(COLORS[v]||COLORS[5]);
+      line.style.paddingLeft='0.6rem';
+      timeline.append(line);
+    });
+    timeline.append(el('p',editions.length===1?'First saved map. Future checks will appear here when the map changes.':'A map revision cannot establish when service began.'),link('./data/'+file+'.json','Regional history (JSON)'));
+  }).catch(()=>timeline.textContent='Cell history is unavailable.');
+  byId('detail').replaceChildren(heading, facts, timeline, el('h4', 'Provider technologies'),
     listed.children.length ? listed : el('p', 'No provider technologies listed for this cell.'),
     el('h4', 'Mapped project layers'),
     projects.children.length ? projects : el('p', 'No project layers listed for this cell.'), reportButton, references);
@@ -388,6 +401,14 @@ byId('build-report').addEventListener('click', () => openReport());
 
 try {
   manifest = await read('index');
+  read('editions').then(list=>{
+    for(const e of list){
+      const c=e.change;
+      byId('edition-list').append(el('p',e.date+' · '+e.measured.toLocaleString()+' measured cells · '+(c?
+        c.higher+' higher, '+c.lower+' lower, '+c.unchanged+' unchanged. '+c.gained_measure+' gained a measurement and '+c.lost_measure+' lost one.':
+        'First saved map. A second edition is needed for comparison.')));
+    }
+  }).catch(()=>byId('edition-list').textContent='Map history is unavailable.');
   await read('places').then(rows => {
     places = rows.map(([name, region, lat, lon]) => {
       const text = `${name} · ${region} (${lat}, ${lon})`;
