@@ -1,6 +1,7 @@
 # Broadband Atlas
 
 <!-- coolcode:guide -->
+Open the mobile road map below the search form. Try Langley or Halifax, tap a road and filter by provider. The ISP Roads file identifies reported mobile availability. It leaves the mobile speed field empty and groups mobile generations together.
 Choose a province, search a community or coordinates, and build a location report to compare coverage, nearby projects, spectrum records and provincial pricing. Grid-centre distances and area coverage estimates do not confirm service or speeds at a particular address.
 Open a grid cell to follow its reported 50/10 coverage band across saved map editions. The first edition is a baseline.
 <!-- /coolcode:guide -->
@@ -10,6 +11,7 @@ Broadband Atlas joins reported household coverage, provider technologies, and ma
 ## Build and run
 
 ```sh
+python3 -m pip install -r requirements.txt
 python3 scripts/build.py
 python3 -m http.server 8000 --directory dist
 ```
@@ -38,3 +40,11 @@ Public GitHub repositories can have scheduled workflows disabled after 60 days o
 
 This is an interim mitigation, not a scheduling guarantee: GitHub does not document active-workflow renewal as a permanent exemption, and scheduled runs can be delayed or dropped. A scheduler on our own Linux server is the planned independent trigger. The guard does not collect data, create dummy commits, or change source/check timestamps; successful collection and published data freshness still need monitoring.
 <!-- /schedule-reliability -->
+
+## Expand or customize
+
+The monthly Pages build also downloads [ISED ISP Roads](https://open.canada.ca/data/en/dataset/00a331db-121b-445d-b119-35dbbe3eedd9/resource/49dbc541-227e-4462-9bf9-b50f60053e44). Allow several GB of temporary space. Supply --roads with the ZIP for a repeat build. The build reads one province at a time, checks provider geometry agreement, converts the source projection with pyproj, rounds coordinates to five decimals and groups only Mobile Wireless records by regional road ID. New technologies, populated mobile speed fields or unsupported geometry stop publication for review. File modification dates are export dates. The current road layer is replaced on a successful build. The historical grid comparison is separate.
+
+The index stores source dates, counts and SHA-256. Nearby tiles are requested on demand. Search points and links can identify a location. Tile requests reveal a general area to the host and, when backgrounds are on, OpenStreetMap. Distances use a local planar approximation to the nearest line edge within 1.5 km. The list shows the nearest 20 matches and the map draws all matches. Roads without mobile entries are absent. Several brands on one road can share infrastructure. No speed, generation, signal quality or individual household service is inferred.
+
+Edit scripts/roads.py and web/mobile.mjs together if the schema, coordinate precision, tile dimensions or search radius changes. Keep the search neighbourhood wide enough for segments crossing tile edges. Run the Python and Node tests, build, preview dist and push main. Workflow dispatch also refreshes the data. A failed build keeps the prior deployment.

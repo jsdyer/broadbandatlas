@@ -17,7 +17,7 @@
 <main>
   <section class="intro">
     <h1>Canadian internet <span>coverage map</span></h1>
-    <p>Search a community to see listed providers and the share of households where 50 Mbps download and 10 Mbps upload are available. ISED estimates coverage for 25 km² grid cells. Check with providers for service at a specific address.</p>
+    <p>Search a community to see listed providers and the share of households where 50 Mbps download and 10 Mbps upload are available. ISED estimates coverage for 25 km² grid cells. Try the <a href="#region=BC&amp;lat=49.1044&amp;lon=-122.6668&amp;mobile=14886077" data-road-example>Langley mobile road map</a> or the <a href="#region=NS&amp;lat=44.6475&amp;lon=-63.5752&amp;mobile=736705" data-road-example>Halifax example</a>. Confirm address service with the provider.</p>
     <p id="vintage" class="small">{{SNAPSHOT_SCOPE}}</p>
   </section>
   <details id="editions" class="panel"><summary>Has the coverage map changed?</summary><p>Each monthly check keeps a new edition when the map dates or coverage bands change. Select a grid cell for its history. A higher band can reflect revised estimates or boundaries. Only a provider can confirm an activation date.</p><div id="edition-list"></div><a href="./data/editions.json">Dates, counts and archive fingerprints (JSON)</a></details>
@@ -47,6 +47,21 @@
     </fieldset>
     <p id="status" role="status">Loading Canadian broadband data…</p>
   </form>
+  <details id="mobile" class="panel">
+    <summary>Who reports mobile coverage on this road?</summary>
+    <p id="road-prompt">Choose a community, coordinates or a grid above. Or start in <a href="#region=BC&amp;lat=49.1044&amp;lon=-122.6668&amp;mobile=14886077" data-road-example>Langley</a> or <a href="#region=NS&amp;lat=44.6475&amp;lon=-63.5752&amp;mobile=736705" data-road-example>Halifax</a>.</p>
+    <div id="road-body" hidden>
+      <p>These are provider listings for roughly 250-metre road segments. ISED groups mobile service under “Mobile Wireless”. The file gives no LTE or 5G split, speed or signal strength. A listing cannot guarantee reception indoors or at an address.</p>
+      <p id="road-date" class="small"></p>
+      <label>Show roads listing <select id="road-provider" disabled><option>All listed providers</option></select></label>
+      <p id="road-status" role="status"></p>
+      <div class="road-pair"><div><div id="road-map" role="region" aria-label="ISED mobile road segments"></div>
+      <p class="small">Tap an empty spot to search there, or pan and use the button. Searches stay within the selected province or territory. The main map’s background switch also controls these OpenStreetMap tiles.</p><button id="road-centre">Search this map centre</button></div>
+      <div><div id="road-detail" aria-live="polite"></div><div id="road-list" aria-label="Nearby segments"></div></div></div>
+    </div>
+    <p>Compare with your own observations in <a href="https://coolcode.ca/signalwalk/">Signal Walk</a> or explore radio sites in <a href="https://coolcode.ca/spectrumatlas/">Spectrum Atlas</a>. A nearby site alone cannot establish service.</p>
+    <p class="small">Adapted from <a href="https://open.canada.ca/data/en/dataset/00a331db-121b-445d-b119-35dbbe3eedd9/resource/49dbc541-227e-4462-9bf9-b50f60053e44">ISED ISP Roads</a>. Contains information licensed under the <a href="https://open.canada.ca/en/open-government-licence-canada">Open Government Licence – Canada</a>. Distances are approximate. <a href="./data/mobile/index.json">File dates and archive fingerprint</a>.</p>
+  </details>
   <section id="location-report" class="panel location-report" aria-labelledby="report-title" hidden>
     <div class="heading"><h2 id="report-title" tabindex="-1">Location evidence report</h2><button id="print-report" type="button" disabled>Print or save PDF</button></div>
     <p class="report-location"></p>

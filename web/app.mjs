@@ -1,7 +1,15 @@
+import {mobilePanel} from './mobile.mjs';
 import { BANDS, COLORS, coordinates, csvField, filterRows, funds, technologies } from './model.mjs';
 import { locationReport } from './report.mjs';
 
 const byId = id => document.getElementById(id);
+const mobile = mobilePanel();
+for (const link of document.querySelectorAll('[data-road-example]')) link.onclick=e=>{
+ if(e.ctrlKey||e.metaKey||e.shiftKey||!manifest)return;
+ e.preventDefault();
+ const p=new URLSearchParams(link.hash.slice(1)),centre=[+p.get('lat'),+p.get('lon')],region=p.get('region');
+ search({centre,region,label:centre.join(', ')}).then(()=>mobile(centre,region,p.get('mobile'),true))
+};
 const number = new Intl.NumberFormat('en-CA');
 const regionView = {
   AB: [[54.6, -114.4], 5], BC: [[54.5, -125.3], 5], MB: [[54.3, -98.6], 5],
@@ -165,6 +173,7 @@ async function search(target, view = true, focusMap = false) {
   const region = target?.region || byId('region').value;
   report.clear();
   byId('build-report').disabled = true;
+  mobile(null,region);
   reportPoint = undefined;
   reportRows = undefined;
   byId('status').textContent = 'Loading region…';
@@ -182,6 +191,7 @@ async function search(target, view = true, focusMap = false) {
       if (row) reportPoint = { centre: row.slice(1, 3), label: row[0], gridId: row[0] };
     }
     byId('build-report').disabled = !reportPoint;
+    mobile(reportPoint?.centre,region);
     updateMatches(rows);
     if (map && view) {
       area.clearLayers();
@@ -330,6 +340,9 @@ function showDetail(hit) {
     link('https://ised-isde.canada.ca/site/high-speed-internet-canada/en/high-speed-internet-all-canadians/universal-broadband-fund/selected-universal-broadband-fund-projects', 'UBF projects ↗'),
     link('https://crtc.gc.ca/eng/internet/fnd/result/proj.htm', 'CRTC projects ↗'));
   if (['BC', 'NS'].includes(activeRegion)) references.append(link('https://coolcode.ca/spectrumatlas/', 'Spectrum Atlas ↗'));
+  const roadButton=el('button','Mobile providers near this grid centre');
+  roadButton.type='button';
+  roadButton.onclick=()=>mobile(row.slice(1,3),activeRegion,null,true);
   const reportButton = el('button', 'Report from this grid centre');
   reportButton.type = 'button';
   reportButton.addEventListener('click', () => openReport(row));
@@ -349,7 +362,7 @@ function showDetail(hit) {
   byId('detail').replaceChildren(heading, facts, timeline, el('h4', 'Provider technologies'),
     listed.children.length ? listed : el('p', 'No provider technologies listed for this cell.'),
     el('h4', 'Mapped project layers'),
-    projects.children.length ? projects : el('p', 'No project layers listed for this cell.'), reportButton, references);
+    projects.children.length ? projects : el('p', 'No project layers listed for this cell.'), reportButton, roadButton, references);
 }
 
 function exportRows() {
@@ -447,6 +460,7 @@ try {
     byId('location').value = params.get('q') || '';
   }
   await search(target);
+  if(params.has('mobile')) mobile(reportPoint?.centre,activeRegion,params.get('mobile'),true);
   if (params.get('report') === '1') {
     const row = params.has('reportGrid') ? reportRows?.find(item => item[0] === params.get('reportGrid')) : undefined;
     openReport(row, false);

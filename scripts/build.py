@@ -2,6 +2,7 @@
 """Join ISED broadband coverage, provider and funding records to the Canadian grid."""
 import argparse
 from editions import publish
+import roads
 from collections import defaultdict
 from contextlib import contextmanager
 import csv
@@ -50,7 +51,7 @@ def download(url, target, limit):
     for attempt in range(3):
         try:
             request = Request(url, headers={'User-Agent': 'CoolCode Broadband Atlas data build'})
-            with urlopen(request, timeout=40) as response, target.open('wb') as output:
+            with urlopen(request, timeout=150) as response, target.open('wb') as output:
                 size = 0
                 while chunk := response.read(1024 * 1024):
                     size += len(chunk)
@@ -200,6 +201,7 @@ def vendor(path, output):
 def main():
     cli = argparse.ArgumentParser(description=__doc__)
     cli.add_argument('--coverage', type=Path)
+    cli.add_argument('--roads', type=Path, help='Local ISED ISP Roads GeoPackage ZIP')
     cli.add_argument('--grid', type=Path)
     cli.add_argument('--leaflet', type=Path)
     cli.add_argument('--output', type=Path, default=ROOT / 'dist')
@@ -224,6 +226,10 @@ def main():
         with ZipFile(inputs[0]) as coverage, ZipFile(inputs[1]) as grid:
             index_data(coverage, grid, output / 'data')
         publish(output / 'data', ROOT / 'history', options.retain, inputs[0])
+        road_archive = options.roads or work / 'roads.zip'
+        if options.roads is None:
+            download(roads.URL, road_archive, 3 * 1024**3)
+        roads.tiles(road_archive, output / 'data' / 'mobile', REGIONS, work.resolve())
         render_landing(output)
         vendor(inputs[2], output)
         if options.output.exists():

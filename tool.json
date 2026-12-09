@@ -1,7 +1,7 @@
 {
   "id": "broadbandatlas",
   "title": "Broadband Atlas",
-  "description": "Explore reported coverage, funding and nearby radio licences, with provincial plan prices.",
+  "description": "Check mobile providers by road segment, compare broadband coverage over time and explore funding, nearby radio licences and regional prices.",
   "category": "liminal-tools",
   "tags": [
     "ised",
@@ -13,7 +13,11 @@
     "coverage",
     "providers",
     "canada",
-    "funding"
+    "funding",
+    "mobile",
+    "road segments",
+    "wireless",
+    "ISP Roads"
   ],
   "icon": "network",
   "url": "/broadbandatlas/",
@@ -22,7 +26,7 @@
   "access": "browser",
   "data_info": {
     "mode": "snapshot",
-    "detail": "ISED maps broadband coverage and funded projects across Canada’s provinces and territories.",
+    "detail": "ISED publishes mobile provider listings by road segment and broadband coverage and project estimates by grid cell.",
     "cadence": "Monthly"
   }
 }
