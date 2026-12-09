@@ -38,7 +38,7 @@ jobs:
       - name: Run application tests
         run: |
           shopt -s nullglob
-          python3 -m unittest discover -s tests
+          "$RUNNER_TEMP/app-venv/bin/python" -m unittest discover -s tests
           tests=(tests/*.test.mjs tests/*.test.cjs)
           if (( ${#tests[@]} )); then
             node --test "${tests[@]}"
