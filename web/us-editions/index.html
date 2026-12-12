@@ -1,12 +1,22 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>United States · FCC broadband filings · Broadband Atlas · CoolCode</title><link rel="canonical" href="https://coolcode.ca/broadbandatlas/us-editions/">
+<title>United States · FCC broadband availability · Broadband Atlas · CoolCode</title><link rel="canonical" href="https://coolcode.ca/broadbandatlas/us-editions/">
 <link rel="stylesheet" href="../style.css"><script defer src="/assets/tool-layout.js" referrerpolicy="no-referrer"></script>
 </head><body>
 <header><nav aria-label="Site"><a href="https://coolcode.ca/"><strong>&gt;_</strong> CoolCode</a><a href="https://github.com/jsdyer/broadbandatlas">Source ↗</a></nav></header>
 <nav class="tool-views" aria-label="Tool views"><a href="../">Canadian map</a><a href="./" aria-current="page">U.S. map</a></nav>
-<main class="source-view" id="main"><h1>Where did providers report broadband service?</h1><p>Explore U.S. fixed broadband by state and technology. Each row in these FCC files describes a provider’s reported service at a location. Several providers can report the same location. Larger states tend to have more records.</p><p id="us-vintage"></p>
-<label>Technology <select id="us-tech"></select></label> <label>State or territory <select id="us-state"></select></label>
-<svg id="us-map" viewBox="0 0 975 610" role="img" aria-label="Map of U.S. state filing counts. The state menu provides the same selection." style="display:block;width:100%;max-width:54rem;height:auto"></svg><p class="us-legend">Filing rows <span style="background:#dbeaf2">&lt;10k</span> <span style="background:#aacfe4">10k–99k</span> <span style="background:#6ba8c8">100k–999k</span> <span style="background:#347a9e;color:white">1m–4.9m</span> <span style="background:#164d70;color:white">5m+</span> · Grey means no file</p>
-<p id="us-reading" role="status">Loading state records…</p><p><a href="https://broadbandmap.fcc.gov/home">Check the providers and speeds reported for an address at the FCC</a>.</p><details><summary>Filing editions and sources</summary><!-- fcc-editions --><p><a href="https://broadbandmap.fcc.gov/data-download">Open FCC downloads ↗</a> · <a href="https://broadbandmap.fcc.gov/home">Search the U.S. broadband map ↗</a></p>
+<main class="source-view" id="main"><h1>Who can get fixed broadband?</h1>
+<p id="us-about">Compare the share of residential units where a provider reports service at the selected speed or faster. The default excludes satellite. This measures reported availability, not subscriptions or measured speeds.</p>
+<div class="us-controls">
+<label>Map measure<select id="us-mode"><option value="share">Residential availability (%)</option><option value="files">Filing records</option></select></label>
+<label>State or territory<select id="us-state"></select></label>
+<label>Technology<select id="us-tech"></select></label>
+<label>Area<select id="us-area"><option value="Total">All areas</option><option>Urban</option><option>Rural</option></select></label>
+<label>Minimum down/up (Mbps)<select id="us-speed"></select></label>
+</div>
+<section class="us-card" aria-live="polite"><h2 id="us-reading">Loading FCC data…</h2><p id="us-detail"></p><p id="us-vintage"></p></section>
+<div class="us-legend" id="us-legend"></div>
+<svg id="us-map" viewBox="0 0 975 610" role="img" aria-label="U.S. state map. Choose a state or territory from the menu for the same data." style="display:block;width:100%;max-width:54rem;height:auto"></svg>
+<p>Choose a state on the map or use the menu, which includes U.S. territories. Urban and rural percentages each use the residential units in that area.</p>
+<p><a href="https://broadbandmap.fcc.gov/home">Check the providers and speeds reported for an address at the FCC</a>.</p><details><summary>Filing editions and sources</summary><p>The FCC fixed broadband summary by geography reports the share of residential units served at each speed. Technology groups overlap. The separate filing view counts provider-location rows from the state file manifest.</p><!-- fcc-editions --><p><a href="https://broadbandmap.fcc.gov/data-download">Open FCC downloads ↗</a> · <a href="https://broadbandmap.fcc.gov/home">Search the U.S. broadband map ↗</a></p>
 <p>Boundaries from the U.S. Census Bureau via <a href="https://github.com/topojson/us-atlas">U.S. Atlas</a>.</p></details><script type="module" src="state-map.mjs"></script></main></body></html>

@@ -36,24 +36,40 @@ def download(fid, headers, handle):
     handle.seek(0)
 
 
+TIERS = ("10_1", "25_3", "100_20", "250_25", "1000_100")
+
+
+def compact(rows):
+    data = {}
+    for row in rows:
+        if row['geography_type'] != 'State' or row['biz_res'] != 'R':
+            continue
+        area = row['area_data_type']
+        if area not in ('Total', 'Urban', 'Rural'):
+            continue
+        state, tech = row['geography_id'], row['technology']
+        units = int(row['total_units'])
+        if not re.fullmatch(r'[0-9]{2}', state) or units <= 0:
+            raise ValueError('invalid geography')
+        scores = [float(row['speed_' + t]) for t in TIERS]
+        if any(not 0 <= x <= 1 for x in scores) or scores != sorted(scores, reverse=True):
+            raise ValueError('invalid speed shares')
+        group = data.setdefault(state, {}).setdefault(area, {'units':units, 'shares':{}})
+        if group['units'] != units or tech in group['shares']:
+            raise ValueError('inconsistent state summary')
+        group['shares'][tech] = scores
+    if len(data) < 51 or not all('Any Terrestrial' in areas.get('Total', {}).get('shares', {}) for areas in data.values()):
+        raise ValueError('missing states')
+    return {'tiers':TIERS, 'states':data}
+
+
 def states(handle):
-    records = []
     with zipfile.ZipFile(handle) as archive:
         for part in archive.infolist():
             if not part.filename.lower().endswith('.csv') or part.file_size > 650_000_000:
                 continue
             with archive.open(part) as raw:
-                rows = csv.DictReader(io.TextIOWrapper(raw, encoding='utf-8-sig', newline=''))
-                print('FCC geography columns', rows.fieldnames[:30])
-                for i, row in enumerate(rows):
-                    if i == 0:
-                        print('FCC aggregate dimensions', [str(x)[:50] for x in list(row.values())[:13]])
-                    if any(str(v).lower().strip() in ('state', 'states') for v in row.values()) or (
-                            'state' in part.filename.lower() and 'county' not in part.filename.lower()):
-                        records.append(row)
-                        if len(records) > 20000:
-                            raise ValueError('unexpected state dimensions')
-    return records
+                yield from csv.DictReader(io.TextIOWrapper(raw, encoding='utf-8-sig', newline=''))
 
 
 def refresh(dates, headers):
@@ -63,15 +79,12 @@ def refresh(dates, headers):
     query = urlencode({'category':'Summary', 'subcategory':GROUP, 'technology_type':'Fixed Broadband'})
     payload = read_json(BASE + release + '?' + query, headers)
     files = [r for r in payload['data'] if r['category'] == 'Summary' and r['subcategory'] == GROUP]
-    print('FCC fixed geography files', [(f.get('file_name'),f.get('record_count')) for f in files[:6]])
     if len(files) != 1:
         raise ValueError('expected one fixed geography summary')
     with TemporaryFile() as handle:
         download(files[0]['file_id'], headers, handle)
-        rows = states(handle)
-    if len(rows) < 50:
-        raise ValueError('missing states')
+        summary = compact(states(handle))
     tmp = TARGET.with_suffix('.tmp')
-    tmp.write_text(json.dumps({'release':release, 'rows':rows}, separators=(',', ':'))+'\n')
+    tmp.write_text(json.dumps({'release':release, **summary}, separators=(',', ':'))+'\n')
     tmp.replace(TARGET)
-    print('Validated FCC geography data', len(rows), 'state rows')
+    print('Validated FCC geography data', len(summary['states']), 'states and territories')

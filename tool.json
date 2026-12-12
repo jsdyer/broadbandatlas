@@ -26,7 +26,7 @@
   "access": "browser",
   "data_info": {
     "mode": "snapshot",
-    "detail": "ISED publishes mobile provider listings by road segment and broadband coverage and project estimates by grid cell. The U.S. map counts FCC fixed availability filing records by state and technology.",
+    "detail": "ISED publishes mobile provider listings by road segment and broadband coverage and project estimates by grid cell. The U.S. map uses FCC residential availability percentages by state, area, technology and speed, with filing counts in a separate view.",
     "cadence": "Monthly"
   }
 }

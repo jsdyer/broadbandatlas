@@ -165,3 +165,16 @@ footer { padding: 16px 0 28px; border-top: 1px solid var(--line); display: flex;
 .source-view h1 { font-size:clamp(1.85rem,5vw,3.5rem); line-height:1.08; overflow-wrap:anywhere; }
 .source-view li { margin-block:.9rem; overflow-wrap:anywhere; }
 .source-view th,.source-view td { padding:.45rem .8rem .45rem 0; text-align:left; }
+
+.us-controls{display:grid;gap:.7rem;grid-template-columns:repeat(auto-fit,minmax(min(100%,15rem),1fr))}
+.us-controls label{display:grid;gap:.25rem;font-weight:600;min-width:0}
+.us-controls label[hidden]{display:none}
+.us-controls select{width:100%;min-width:0;font-weight:400}
+.us-card{margin:1rem 0;padding:1rem;border-radius:.6rem;background:#122231;border:1px solid #415468}
+.us-card h2,.us-card p{margin:.35rem 0}
+.us-card h2{font-size:clamp(1.25rem,3vw,1.8rem);color:var(--accent)}
+#us-vintage{font-size:.9rem}
+.us-legend{display:flex;flex-wrap:wrap;gap:.35rem;font-size:.9rem}
+.us-legend span{padding:.2rem .5rem;border-radius:.25rem}
+#us-map path{cursor:pointer}
+#us-map path:hover{stroke:#111;stroke-width:2.5}
