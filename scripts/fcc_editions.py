@@ -72,6 +72,11 @@ def main():
         data = collect()
         from fcc_states import refresh
         refresh(data["records"], {"username": os.environ[BINDINGS[1]], "hash_value": os.environ[BINDINGS[0]]})
+        try:
+            from fcc_summary import refresh as summarize
+            summarize(data["records"], {"username": os.environ[BINDINGS[1]], "hash_value": os.environ[BINDINGS[0]]})
+        except Exception as exc:
+            print("::warning::FCC state summary unavailable. Previous data retained.", type(exc).__name__, getattr(exc, "code", ""))
         data["checked_at"] = datetime.now(timezone.utc).isoformat(timespec="seconds")
         path = ROOT / "web" / SNAPSHOT
         path.parent.mkdir(parents=True, exist_ok=True)

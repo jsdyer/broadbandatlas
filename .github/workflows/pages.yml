@@ -57,6 +57,7 @@ jobs:
           git add history/
           if test -f web/sources/fcc-editions.json; then git add -- web/sources/fcc-editions.json; fi
           if test -f web/sources/fcc-states.json; then git add -- web/sources/fcc-states.json; fi
+          if test -f web/sources/fcc-summary.json; then git add -- web/sources/fcc-summary.json; fi
           if ! git diff --cached --quiet; then
             git config user.name 'github-actions[bot]'
             git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
