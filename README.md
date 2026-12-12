@@ -4,7 +4,14 @@
 Open the mobile road map below the search form. Try Langley or Halifax, tap a road and filter by provider. The ISP Roads file identifies reported mobile availability. It leaves the mobile speed field empty and groups mobile generations together.
 Choose a province, search a community or coordinates, and build a location report to compare coverage, nearby projects, spectrum records and provincial pricing. Grid-centre distances and area coverage estimates do not confirm service or speeds at a particular address.
 Open a grid cell to follow its reported 50/10 coverage band across saved map editions. The first edition is a baseline.
+Open U.S. filings for the FCC's reporting dates and its map of American service availability.
 <!-- /coolcode:guide -->
+
+## U.S. broadband reporting editions
+
+The [FCC Broadband Data Collection public map API](https://help.bdc.fcc.gov/hc/en-us/articles/6789299021723-Key-Reference-Documents) is checked during the Pages build. `scripts/fcc_editions.py` calls `GET /api/public/map/listAsOfDates` on broadbandmap.fcc.gov. GitHub supplies the BDC account username in the `username` header from `FCC_BDC_USERNAME` and the public download token in `hash_value` from `FCC_BDC_API_TOKEN`.
+
+The public subset at `sources/fcc-editions.json` contains FCC data types and as-of dates. Join by both fields when selecting FCC editions for a U.S. coverage tool. The Canadian map, speed tiers and coverage history continue to use ISED definitions. The U.S. section links to FCC downloads and its location search.
 
 Broadband Atlas joins reported household coverage, provider technologies, and mapped project layers in one browser. Search by community, coordinates or hexagon ID, inspect individual cells, combine filters, and export matching records. Langley and Halifax shortcuts start a 35 km browse. All provinces and territories are available. Radius searches are scoped to the selected province or territory.
 

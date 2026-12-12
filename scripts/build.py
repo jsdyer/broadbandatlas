@@ -3,6 +3,7 @@
 import argparse
 from editions import publish
 import roads
+import fcc_editions
 from collections import defaultdict
 from contextlib import contextmanager
 import csv
@@ -181,6 +182,7 @@ def render_landing(output):
             count = len(providers)
             result = f'{count} listed provider{"s" if count != 1 else ""} in grid {cell_id}'
         markup = markup.replace('{{' + label + '_RESULT}}', escape(result))
+    markup = markup.replace("<!-- fcc-editions -->", fcc_editions.render(output))
     page.write_text(markup)
 
 
