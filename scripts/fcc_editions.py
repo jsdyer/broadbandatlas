@@ -70,6 +70,8 @@ def main():
         return
     try:
         data = collect()
+        from fcc_states import refresh
+        refresh(data["records"], {"username": os.environ[BINDINGS[1]], "hash_value": os.environ[BINDINGS[0]]})
         data["checked_at"] = datetime.now(timezone.utc).isoformat(timespec="seconds")
         path = ROOT / "web" / SNAPSHOT
         path.parent.mkdir(parents=True, exist_ok=True)
