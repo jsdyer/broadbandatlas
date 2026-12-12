@@ -9,6 +9,8 @@ Open U.S. filings for the FCC's reporting dates and its map of American service 
 
 ## U.S. broadband reporting editions
 
+Open [U.S. filings](https://coolcode.ca/broadbandatlas/us-editions/) in the navigation above the main tool.
+
 The [FCC Broadband Data Collection public map API](https://help.bdc.fcc.gov/hc/en-us/articles/6789299021723-Key-Reference-Documents) is checked during the Pages build. `scripts/fcc_editions.py` calls `GET /api/public/map/listAsOfDates` on broadbandmap.fcc.gov. GitHub supplies the BDC account username in the `username` header from `FCC_BDC_USERNAME` and the public download token in `hash_value` from `FCC_BDC_API_TOKEN`.
 
 The public subset at `sources/fcc-editions.json` contains FCC data types and as-of dates. Join by both fields when selecting FCC editions for a U.S. coverage tool. The Canadian map, speed tiers and coverage history continue to use ISED definitions. The U.S. section links to FCC downloads and its location search.

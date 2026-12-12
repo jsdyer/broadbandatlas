@@ -156,3 +156,12 @@ footer { padding: 16px 0 28px; border-top: 1px solid var(--line); display: flex;
 #mobile p,#mobile label{display:block;margin:.7rem 0}
 #road-map .leaflet-control-attribution a{color:#065272}
 #road-list button:focus-visible,#mobile summary:focus-visible{outline:3px solid var(--accent);outline-offset:-3px}
+
+.tool-views { display:flex; flex-wrap:wrap; gap:.25rem 1.25rem; align-items:center; justify-content:flex-start; min-height:0; width:min(100% - 2rem, 72rem); margin:.45rem auto 1rem; padding:.25rem 0; }
+.tool-views a { display:inline-block; color:inherit; background:transparent; font:inherit; font-weight:600; text-decoration:none; padding:.5rem .1rem; border-bottom:2px solid transparent; }
+.tool-views a[aria-current="page"], .tool-views a:hover { border-bottom-color:currentColor; }
+.tool-views a:focus-visible { outline:2px solid currentColor; outline-offset:2px; }
+.source-view { box-sizing:border-box; width:min(100% - 2.5rem, 60rem); margin:2rem auto 4rem; padding:0; }
+.source-view h1 { font-size:clamp(1.85rem,5vw,3.5rem); line-height:1.08; overflow-wrap:anywhere; }
+.source-view li { margin-block:.9rem; overflow-wrap:anywhere; }
+.source-view th,.source-view td { padding:.45rem .8rem .45rem 0; text-align:left; }

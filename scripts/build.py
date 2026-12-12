@@ -182,7 +182,10 @@ def render_landing(output):
             count = len(providers)
             result = f'{count} listed provider{"s" if count != 1 else ""} in grid {cell_id}'
         markup = markup.replace('{{' + label + '_RESULT}}', escape(result))
-    markup = markup.replace("<!-- fcc-editions -->", fcc_editions.render(output))
+    view = output / "us-editions" / "index.html"
+    if view.is_file():
+        content = view.read_text(encoding="utf-8")
+        view.write_text(content.replace("<!-- fcc-editions -->", fcc_editions.render(output)), encoding="utf-8")
     page.write_text(markup)
 
 
