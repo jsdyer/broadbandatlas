@@ -1,3 +1,4 @@
+import { fold, communityIndex, choices, nearbyRegions } from './locations.mjs';
 import {mobilePanel} from './mobile.mjs';
 import { BANDS, COLORS, coordinates, csvField, filterRows, funds, technologies } from './model.mjs';
 import { locationReport } from './report.mjs';
@@ -26,7 +27,6 @@ let manifest, places = [], selected, activeRegion, matches = [], page = 0, reque
 let reportPoint, reportRows;
 let map, tiles, markers, focusLayer, area, redrawToken;
 
-const fold = value => value.normalize('NFKD').replace(/\p{M}/gu, '').toLocaleLowerCase('en-CA').trim();
 const option = (value, label) => new Option(label, value);
 const el = (tag, value) => {
   const node = document.createElement(tag);
@@ -107,18 +107,20 @@ function readPlace(value) {
   }
   const point = coordinates(value);
   if (point) return { centre: point, label: point.join(', ') };
-  const label = fold(value);
-  const candidates = places.filter(place => place.key === label || place.hint === label);
-  const place = candidates.find(place => place.region === byId('region').value) || candidates[0];
-  if (!place) {
-    throw new Error('Choose a community from the suggestions or enter Canadian coordinates separated by a comma.');
+  const options = choices(places, value, byId('region').value);
+  if (!options.length) throw new Error('Community not found. Try a nearby community, a grid ID or coordinates such as 44.65, -63.58. Street addresses and postal codes are unavailable.');
+  if (options.length > 1) {
+    const error = new Error('Several communities match. Choose a location below.');
+    error.options = options;
+    throw error;
   }
+  const [place] = options;
   return { centre: place.centre, region: place.region, label: place.text };
 }
 
 function suggest() {
   const term = fold(byId('location').value);
-  const shortlist = term.length < 2 ? [] : places.filter(place => place.key.startsWith(term)).slice(0, 16);
+  const shortlist = term.length < 2 ? [] : places.filter(place => place.keys.some(key => key.startsWith(term))).slice(0, 16);
   byId('places').replaceChildren(...shortlist.map(place => option(place.text, place.text)));
 }
 
@@ -167,15 +169,39 @@ function openReport(row, focus = true) {
   if (focus) byId('report-title').focus();
 }
 
+function clearResults() {
+  report.clear();
+  byId('build-report').disabled = true;
+  byId('export').disabled = true;
+  byId('location-options').replaceChildren();
+  byId('workspace').hidden = true;
+  mobile(null,byId('region').value);
+  reportPoint = undefined;
+  reportRows = undefined;
+}
+
+function searchOption(label,target) {
+  const button = el('button', label);
+  button.type = 'button';
+  button.onclick = () => search(target,true,true);
+  byId('location-options').append(button);
+}
+
+function unmatched(error) {
+  requestId++;
+  selected = null;
+  clearResults();
+  byId('status').textContent = error.message;
+  for (const place of error.options || []) {
+    searchOption(place.text,{centre:place.centre,region:place.region,label:place.text});
+  }
+}
+
 async function search(target, view = true, focusMap = false) {
   if (!manifest) return;
   const id = ++requestId;
   const region = target?.region || byId('region').value;
-  report.clear();
-  byId('build-report').disabled = true;
-  mobile(null,region);
-  reportPoint = undefined;
-  reportRows = undefined;
+  clearResults();
   byId('status').textContent = 'Loading region…';
   try {
     const rows = await records(region);
@@ -192,7 +218,22 @@ async function search(target, view = true, focusMap = false) {
     }
     byId('build-report').disabled = !reportPoint;
     mobile(reportPoint?.centre,region);
+    byId('workspace').hidden = false;
+    map?.invalidateSize({pan:false});
     updateMatches(rows);
+    if (!matches.length && selected?.centre) {
+      const radius = Number(byId('radius').value);
+      const alternatives = nearbyRegions(places, selected.centre, region, radius);
+      if (alternatives.length) {
+        byId('status').textContent += '. Another region has communities within this radius. Search there with the same filters.';
+        for (const key of alternatives) {
+          const name = manifest.regions.find(([code]) => code === key)[1];
+          searchOption('Search in '+name, {centre:selected.centre, region:key, label:selected.centre.join(', ')});
+        }
+      } else {
+        byId('status').textContent += '. This does not establish a lack of service. Check your province, radius and filters.';
+      }
+    }
     if (map && view) {
       area.clearLayers();
       if (selected?.centre) {
@@ -211,7 +252,7 @@ async function search(target, view = true, focusMap = false) {
     }
     remember();
     queueMap();
-    if (focusMap) {
+    if (focusMap && matches.length) {
       const heading = byId('map-title');
       heading.focus({preventScroll: true});
       heading.scrollIntoView({block: 'start'});
@@ -389,11 +430,11 @@ byId('search').addEventListener('submit', event => {
     const value = byId('location').value.trim();
     search(value === selected?.label ? selected : readPlace(value), true, true);
   } catch (error) {
-    byId('status').textContent = error.message;
+    unmatched(error);
   }
 });
 for (const id of ['coverage', 'tech', 'fund']) {
-  byId(id).addEventListener('change', () => search(selected, false));
+  byId(id).addEventListener('change', () => byId('workspace').hidden ? byId('search').requestSubmit() : search(selected, false));
 }
 byId('radius').addEventListener('change', () => { if (selected) search(selected); else report.clear(); });
 byId('region').addEventListener('change', () => {
@@ -423,10 +464,7 @@ try {
     }
   }).catch(()=>byId('edition-list').textContent='Map history is unavailable.');
   await read('places').then(rows => {
-    places = rows.map(([name, region, lat, lon]) => {
-      const text = `${name} · ${region} (${lat}, ${lon})`;
-      return { key: fold(name), hint: fold(text), text, region, centre: [lat, lon] };
-    });
+    places = communityIndex(rows, manifest.regions);
   }).catch(() => {
     byId('location').placeholder = '44.65, -63.58 or grid ID';
   });
@@ -456,10 +494,12 @@ try {
     const lon = params.get('lon');
     const centre = lat && lon ? coordinates(`${lat}, ${lon}`) : null;
     target = centre ? { centre, label: params.get('q') || centre.join(', ') } : readPlace(params.get('q'));
-  } catch {
+  } catch (error) {
     byId('location').value = params.get('q') || '';
+    unmatched(error);
+    target = undefined;
   }
-  await search(target);
+  if (target !== undefined) await search(target);
   if(params.has('mobile')) mobile(reportPoint?.centre,activeRegion,params.get('mobile'),true);
   if (params.get('report') === '1') {
     const row = params.has('reportGrid') ? reportRows?.find(item => item[0] === params.get('reportGrid')) : undefined;

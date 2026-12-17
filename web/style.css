@@ -178,3 +178,6 @@ footer { padding: 16px 0 28px; border-top: 1px solid var(--line); display: flex;
 .us-legend span{padding:.2rem .5rem;border-radius:.25rem}
 #us-map path{cursor:pointer}
 #us-map path:hover{stroke:#111;stroke-width:2.5}
+.workspace[hidden] { display: none; }
+#location-options:not(:empty) { margin-top: .75rem; }
+#location-options button { white-space: normal; overflow-wrap: anywhere; }

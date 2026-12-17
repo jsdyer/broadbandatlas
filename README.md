@@ -2,10 +2,16 @@
 
 <!-- coolcode:guide -->
 Open the mobile road map below the search form. Try Langley or Halifax, tap a road and filter by provider. The ISP Roads file identifies reported mobile availability. It leaves the mobile speed field empty and groups mobile generations together.
-Choose a province, search a community or coordinates, and build a location report to compare coverage, nearby projects, spectrum records and provincial pricing. Grid-centre distances and area coverage estimates do not confirm service or speeds at a particular address.
+Try Halifax, NS or Langley, BC. For coordinates, check the province. If a search returns no cells we offer nearby regions based on the public community list. Build a location report to compare coverage, nearby projects, spectrum records and provincial pricing. Grid-centre distances and area coverage estimates do not confirm service or speeds at a particular address.
 Open a grid cell to follow its reported 50/10 coverage band across saved map editions. The first edition is a baseline.
 On the U.S. map, compare the percentage of residential units with reported fixed broadband. Choose a speed, technology and state. Switch between rural and urban areas, or inspect the original provider filing counts. Follow the FCC map for availability at an address.
 <!-- /coolcode:guide -->
+
+## Checking Canadian location searches
+
+Names can include province codes or province names. Accents and curly apostrophes are accepted. An unqualified name favours the chosen province. If that province contains more than one exact match, choose the intended coordinates. No province is inferred from coordinates. An empty search can suggest other regions with named communities inside the same radius. These suggestions use the existing community index, never a separate geocoder. Neither an empty grid search nor a missing name establishes a lack of internet service. Invalid searches hide the previous results and disable their export.
+
+Run `node --test tests/*.test.mjs` for search regressions. On the built site, check at narrow and wide widths. Search `44.65, -63.58` with British Columbia selected and a radius of 35 km, then follow the Nova Scotia suggestion. Compare `Halifax, NS` with `Langley, BC`, open a grid cell and verify that providers are listed under their specific technology. Submit an unknown community and verify that the old province’s cells, report and CSV action are unavailable. Search `Richmond, ON` and choose between the published coordinates. Reopen the resulting URL to check the selection.
 
 ## U.S. broadband reporting editions
 

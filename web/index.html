@@ -8,7 +8,7 @@
   <link rel="stylesheet" href="./leaflet.css">
   <link rel="stylesheet" href="./style.css">
   <script defer src="./leaflet.js"></script>
-  <script type="module" src="./app.mjs"></script>
+  <script type="module" src="./app.mjs?v=locations"></script>
 <script defer src="/assets/tool-metrics.js" referrerpolicy="no-referrer"></script>
 <link rel="canonical" href="https://coolcode.ca/broadbandatlas/">
 <script defer src="./feature-route.js"></script></head>
@@ -30,7 +30,7 @@
         <button type="button" id="halifax">Explore Halifax, NS<span class="example-result">{{HALIFAX_RESULT}}</span></button>
       </div>
       <label>Province or territory<select id="region"></select></label>
-      <label>Community, coordinates or grid ID<input id="location" type="search" placeholder="Halifax or 44.65, -63.58" autocomplete="off" maxlength="100" list="places"><datalist id="places"></datalist></label>
+      <label>Community, coordinates or grid ID<input id="location" type="search" placeholder="Halifax, NS or 44.65, -63.58" autocomplete="off" maxlength="100" list="places"><datalist id="places"></datalist></label>
       <label>Search radius (km)<select id="radius"><option>15</option><option selected>35</option><option>75</option><option>150</option><option>300</option></select></label>
       <details id="filter-options" class="more-filters"><summary>Filter by coverage, technology or project</summary>
         <div class="filter-grid">
@@ -47,6 +47,7 @@
       </div>
     </fieldset>
     <p id="status" role="status">Loading Canadian broadband data…</p>
+    <div class="actions" id="location-options"></div>
   </form>
   <details id="mobile" class="panel">
     <summary>Who reports mobile coverage on this road?</summary>
@@ -69,7 +70,7 @@
     <p class="report-status small" role="status"></p>
     <div class="report-content"></div>
   </section>
-  <div class="workspace">
+  <div class="workspace" id="workspace">
     <section class="panel map-panel" aria-labelledby="map-title">
       <div class="heading"><h2 id="map-title" tabindex="-1">Coverage map</h2><label class="switch"><input id="tiles" type="checkbox" checked> Background map</label></div>
       <div id="map" role="region" aria-label="Map of broadband coverage grid centres"></div>
