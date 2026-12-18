@@ -3,6 +3,7 @@
 import argparse
 from editions import publish
 import roads
+import road_editions
 import fcc_editions
 from collections import defaultdict
 from contextlib import contextmanager
@@ -234,7 +235,10 @@ def main():
         road_archive = options.roads or work / 'roads.zip'
         if options.roads is None:
             download(roads.URL, road_archive, 3 * 1024**3)
-        roads.tiles(road_archive, output / 'data' / 'mobile', REGIONS, work.resolve())
+        mobile = output / 'data' / 'mobile'
+        meta = roads.tiles(road_archive, mobile, REGIONS, work.resolve())
+        meta['editions'] = road_editions.publish(meta, ROOT / 'history' / 'mobile.json', options.retain)
+        write_json(mobile / 'index.json', meta)
         render_landing(output)
         vendor(inputs[2], output)
         if options.output.exists():

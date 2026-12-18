@@ -1,7 +1,7 @@
 {
   "id": "broadbandatlas",
   "title": "Broadband Atlas",
-  "description": "Check mobile providers by road segment, compare broadband coverage over time and explore funding, nearby radio licences and regional prices.",
+  "description": "Compare mobile providers on nearby road segments, export matching listings and follow changes in broadband coverage by community.",
   "category": "liminal-tools",
   "tags": [
     "ised",
@@ -17,7 +17,9 @@
     "mobile",
     "road segments",
     "wireless",
-    "ISP Roads"
+    "ISP Roads",
+    "mobile provider comparison",
+    "ISP Roads history"
   ],
   "icon": "network",
   "url": "/broadbandatlas/",
@@ -26,7 +28,7 @@
   "access": "browser",
   "data_info": {
     "mode": "snapshot",
-    "detail": "ISED publishes mobile provider listings by road segment and broadband coverage and project estimates by grid cell. The U.S. map uses FCC residential availability percentages by state, area, technology and speed, with filing counts in a separate view.",
+    "detail": "ISED lists Mobile Wireless providers by road segment, with regional file totals by edition. Grid cells show broadband and project estimates. The U.S. map shows FCC residential availability by state, area, technology and speed.",
     "cadence": "Monthly"
   }
 }

@@ -15,13 +15,14 @@ class Roads(unittest.TestCase):
         create table ISProads_routesFSI(road_id_route,name_nom,speed_vitesse,geom,technology);
         """)
         geom=b'GP\0\1'+struct.pack('<IBII4d',4326,1,2,2,-123,49,-122.999,49)
-        for name in ['A','B','C']:
+        for name in ['A','B','C','A']:
             db.execute("insert into ISProads_routesFSI values(7,?,null,?,'Mobile Wireless')",(name,geom))
         db.execute("insert into ISProads_routesFSI values(7,'F','50_10',?,'Fixed Wireless')",(geom,))
         with tempfile.TemporaryDirectory() as d:
             dest=Path(d)/'out'
             info=province(db,dest)
-            self.assertEqual((info['segments'],info['rows']),(1,3))
+            self.assertEqual((info['segments'],info['rows']),(1,4))
+            self.assertEqual(info['providerSegments'],{'A':1,'B':1,'C':1})
             self.assertEqual(json.loads(gzip.decompress(next(dest.glob('*.gz')).read_bytes()))[1],[0,1,2])
             db.execute("update ISProads_routesFSI set speed_vitesse='5_1'")
             with self.assertRaises(ValueError):province(db,Path(d)/'other')

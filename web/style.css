@@ -181,3 +181,35 @@ footer { padding: 16px 0 28px; border-top: 1px solid var(--line); display: flex;
 .workspace[hidden] { display: none; }
 #location-options:not(:empty) { margin-top: .75rem; }
 #location-options button { white-space: normal; overflow-wrap: anywhere; }
+.road-choices{display:grid;grid-template-columns:repeat(2,minmax(0,1fr)) auto;gap:12px;align-items:end}
+#mobile .road-choices label{display:grid;gap:5px;min-width:0;margin:0;font-size:.92rem;font-weight:650}
+.road-choices select{min-width:0;width:100%;font-size:1rem;font-weight:400}
+#road-groups{display:grid;gap:8px;grid-template-columns:repeat(5,minmax(0,1fr))}
+#road-groups:empty{display:none}
+#road-groups button{display:grid;gap:4px;padding:11px;align-content:space-between;text-align:left;overflow-wrap:anywhere;border-top:5px solid var(--swatch);line-height:1.32}
+#road-groups button[aria-pressed=true]{background:#223852;box-shadow:inset 0 0 0 2px var(--accent)}
+#road-groups strong{font-size:1.15rem;font-variant-numeric:tabular-nums}
+#road-history,.road-method{border-top:1px solid var(--line);padding-top:12px;margin-top:14px;overflow-wrap:anywhere}
+#mobile details summary{font-size:1rem}
+#road-editions{text-align:right;min-width:100%;width:100%;font-variant-numeric:tabular-nums}
+#road-editions th,#road-editions td{text-align:right;padding:8px}
+#road-editions th:first-child{text-align:left;white-space:nowrap}
+#road-warning{color:#ffd997}
+#road-list button[aria-pressed=true]{border-color:#ffbd81;color:#ffdbb6}
+@media(max-width:840px){
+ .road-choices{grid-template-columns:1fr 1fr}
+ #road-groups{grid-template-columns:1fr 1fr}
+ #road-groups button:first-child{grid-column:1/-1;display:flex;justify-content:space-between;align-items:center}
+}
+@media(max-width:550px){.road-choices{grid-template-columns:minmax(0,1fr)}#road-groups button{font-size:.91rem}#road-groups strong{font-size:1rem}}
+
+#mobile [hidden]{display:none!important}
+#road-editions td{white-space:nowrap}
+@media(max-width:760px){
+ #road-editions,#road-editions tbody,#road-editions tr{display:block;width:100%}
+ #road-editions thead{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+ #road-editions :is(td,th){display:flex;justify-content:space-between;gap:8px;padding:5px 9px;white-space:normal}
+ #road-editions :is(td,th)::before{content:attr(data-label);text-align:left}
+ #road-editions tbody th{background:#24364b;color:var(--accent)}
+ #road-editions tr+tr{margin-top:10px}
+}

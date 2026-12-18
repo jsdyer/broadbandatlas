@@ -26,9 +26,9 @@ def tiles(archive, output, regions, work):
     output.mkdir()
     with archive.open('rb') as f:
         digest = hashlib.file_digest(f, 'sha256').hexdigest()
-    meta = dict(source=SOURCE, sha256=digest, processed=datetime.now(timezone.utc).date().isoformat(), regions={})
+    meta = dict(source=SOURCE, archive=URL, resourcePublished='2026-05-28', sha256=digest, processed=datetime.now(timezone.utc).date().isoformat(), regions={})
     with ZipFile(archive) as z:
-        if set(z.namelist()) != {r+'.gpkg' for r in regions}:
+        if len(z.namelist()) != len(regions) or set(z.namelist()) != {r+'.gpkg' for r in regions}:
             raise ValueError('Review changed province files')
         for r in regions:
             info=z.getinfo(r+'.gpkg')
@@ -59,7 +59,7 @@ def province(db,folder):
     # projects its first geometry. Check duplicate geometries by digest.
     names={}; roads={}; rows=0
     for key,name,speed,geom in db.execute(f"select road_id_route,name_nom,speed_vitesse,geom from {table} where technology='Mobile Wireless'"):
-        if not name or speed is not None or not isinstance(key,int):
+        if not isinstance(name, str) or not name.strip() or speed is not None or not isinstance(key,int):
             raise ValueError('Review changed mobile fields')
         token=hashlib.blake2s(geom,digest_size=12).digest()
         stored,providers=roads.setdefault(key,(token,set()))
@@ -69,6 +69,10 @@ def province(db,folder):
         rows+=1
     if not roads:
         raise ValueError('Missing mobile coverage')
+    # Distinct regional road IDs per provider. Duplicate source rows count once
+    # here, even when several brands are listed for the same geographic segment.
+    ids = Counter(i for _, providers in roads.values() for i in providers)
+    provider_counts = {name: ids[i] for name, i in names.items()}
     folder.mkdir()
     counts=Counter(); pending=defaultdict(list); total=len(roads)
     def flush():
@@ -97,4 +101,4 @@ def province(db,folder):
     for p in folder.glob('*.part'):
         p.with_suffix('.ndjson.gz').write_bytes(gzip.compress(p.read_bytes(),compresslevel=5,mtime=0))
         p.unlink()
-    return dict(providers=list(names),rows=rows,segments=total,tiles=sorted(counts))
+    return dict(providers=list(names),providerSegments=provider_counts,rows=rows,segments=total,tiles=sorted(counts))

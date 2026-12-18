@@ -1,0 +1,241 @@
+[
+  {
+    "processed": "2026-12-17",
+    "regions": {
+      "AB": {
+        "fileDate": "2026-05-13",
+        "rows": 3053849,
+        "segments": 972217
+      },
+      "BC": {
+        "fileDate": "2026-05-13",
+        "rows": 1402093,
+        "segments": 449390
+      },
+      "MB": {
+        "fileDate": "2026-05-13",
+        "rows": 1259217,
+        "segments": 419347
+      },
+      "NB": {
+        "fileDate": "2026-05-13",
+        "rows": 476744,
+        "segments": 146050
+      },
+      "NL": {
+        "fileDate": "2026-05-13",
+        "rows": 216552,
+        "segments": 88047
+      },
+      "NS": {
+        "fileDate": "2026-05-29",
+        "rows": 602062,
+        "segments": 173462
+      },
+      "NT": {
+        "fileDate": "2026-05-13",
+        "rows": 28902,
+        "segments": 11801
+      },
+      "NU": {
+        "fileDate": "2026-05-13",
+        "rows": 16990,
+        "segments": 6082
+      },
+      "ON": {
+        "fileDate": "2026-05-13",
+        "rows": 3542696,
+        "segments": 1054758
+      },
+      "PE": {
+        "fileDate": "2026-05-13",
+        "rows": 128169,
+        "segments": 33135
+      },
+      "QC": {
+        "fileDate": "2026-05-13",
+        "rows": 2678579,
+        "segments": 716596
+      },
+      "SK": {
+        "fileDate": "2026-05-13",
+        "rows": 1487976,
+        "segments": 973878
+      },
+      "YT": {
+        "fileDate": "2026-05-13",
+        "rows": 36235,
+        "segments": 15111
+      }
+    },
+    "sha256": "4bd1f22c09cc90921283b5d427e52b78f25de6f4b7c9dee01e19ab883358b741"
+  },
+  {
+    "processed": "2026-12-18",
+    "regions": {
+      "AB": {
+        "fileDate": "2026-12-03",
+        "providerSegments": {
+          "Bell": 963363,
+          "Eastlink": 4396,
+          "Freedom Mobile": 160027,
+          "ICE Wireless": 111,
+          "Rogers": 964321,
+          "Sasktel": 13448,
+          "Telus": 963363
+        },
+        "rows": 3069029,
+        "segments": 974206
+      },
+      "BC": {
+        "fileDate": "2026-12-03",
+        "providerSegments": {
+          "Bell": 430246,
+          "Freedom Mobile": 159904,
+          "Rogers": 410121,
+          "TNW": 1916,
+          "Telus": 430246
+        },
+        "rows": 1432433,
+        "segments": 459753
+      },
+      "MB": {
+        "fileDate": "2026-12-03",
+        "providerSegments": {
+          "Bell": 404661,
+          "Rogers": 409964,
+          "Sasktel": 11841,
+          "TbayTel": 177,
+          "Telus": 404661
+        },
+        "rows": 1231304,
+        "segments": 414487
+      },
+      "NB": {
+        "fileDate": "2026-12-03",
+        "providerSegments": {
+          "Bell": 140662,
+          "Eastlink": 57376,
+          "Rogers": 134031,
+          "Telus": 140662,
+          "Vidéotron": 9
+        },
+        "rows": 472740,
+        "segments": 143898
+      },
+      "NL": {
+        "fileDate": "2026-12-03",
+        "providerSegments": {
+          "Bell": 87841,
+          "Eastlink": 14931,
+          "ICE Wireless": 1599,
+          "Rogers": 27337,
+          "Telus": 87841
+        },
+        "rows": 219549,
+        "segments": 88298
+      },
+      "NS": {
+        "fileDate": "2026-12-03",
+        "providerSegments": {
+          "Bell": 167515,
+          "Eastlink": 106300,
+          "Rogers": 157265,
+          "Telus": 167515
+        },
+        "rows": 598595,
+        "segments": 172928
+      },
+      "NT": {
+        "fileDate": "2026-12-03",
+        "providerSegments": {
+          "Bell": 11801,
+          "ICE Wireless": 3813,
+          "Ssi Micro": 1490,
+          "Telus": 11801
+        },
+        "rows": 28905,
+        "segments": 11801
+      },
+      "NU": {
+        "fileDate": "2026-12-03",
+        "providerSegments": {
+          "Bell": 6024,
+          "ICE Wireless": 360,
+          "Ssi Micro": 4586,
+          "Telus": 6024
+        },
+        "rows": 16994,
+        "segments": 6082
+      },
+      "ON": {
+        "fileDate": "2026-12-03",
+        "providerSegments": {
+          "Bell": 1016419,
+          "Eastlink": 12027,
+          "Execulink": 1016,
+          "Freedom Mobile": 342306,
+          "K-Net": 2978,
+          "Rogers": 1030807,
+          "TbayTel": 72182,
+          "Telus": 1016419,
+          "Vidéotron": 64549
+        },
+        "rows": 3558703,
+        "segments": 1053798
+      },
+      "PE": {
+        "fileDate": "2026-12-03",
+        "providerSegments": {
+          "Bell": 33128,
+          "Eastlink": 26959,
+          "Rogers": 32948,
+          "Telus": 33128
+        },
+        "rows": 126163,
+        "segments": 33135
+      },
+      "QC": {
+        "fileDate": "2026-12-03",
+        "providerSegments": {
+          "Bell": 710039,
+          "Eastlink": 78,
+          "Eeyou Mobility": 7941,
+          "Freedom Mobile": 110,
+          "ICE Wireless": 1679,
+          "Internexe": 402,
+          "Rogers": 635367,
+          "Sichuun": 248,
+          "Sogetel": 39993,
+          "Telus": 710039,
+          "Vidéotron": 578318
+        },
+        "rows": 2684214,
+        "segments": 720615
+      },
+      "SK": {
+        "fileDate": "2026-12-03",
+        "providerSegments": {
+          "Bell": 554,
+          "Rogers": 663814,
+          "Sasktel": 977491,
+          "Telus": 554
+        },
+        "rows": 1642413,
+        "segments": 978518
+      },
+      "YT": {
+        "fileDate": "2026-12-03",
+        "providerSegments": {
+          "Bell": 15131,
+          "ICE Wireless": 2303,
+          "TNW": 3454,
+          "Telus": 15131
+        },
+        "rows": 36019,
+        "segments": 15145
+      }
+    },
+    "sha256": "ac8a62a726cbbb9edfbc30f8ed54af7bb8df60245feeef609916f6a7aaac4566"
+  }
+]

@@ -1,5 +1,5 @@
 import { fold, communityIndex, choices, nearbyRegions } from './locations.mjs';
-import {mobilePanel} from './mobile.mjs';
+import {mobilePanel} from './mobile.mjs?v=road-comparison';
 import { BANDS, COLORS, coordinates, csvField, filterRows, funds, technologies } from './model.mjs';
 import { locationReport } from './report.mjs';
 
@@ -9,7 +9,7 @@ for (const link of document.querySelectorAll('[data-road-example]')) link.onclic
  if(e.ctrlKey||e.metaKey||e.shiftKey||!manifest)return;
  e.preventDefault();
  const p=new URLSearchParams(link.hash.slice(1)),centre=[+p.get('lat'),+p.get('lon')],region=p.get('region');
- search({centre,region,label:centre.join(', ')}).then(()=>mobile(centre,region,p.get('mobile'),true))
+ search({centre,region,label:centre.join(', ')},true,false,p);
 };
 const number = new Intl.NumberFormat('en-CA');
 const regionView = {
@@ -197,7 +197,7 @@ function unmatched(error) {
   }
 }
 
-async function search(target, view = true, focusMap = false) {
+async function search(target, view = true, focusMap = false, roadParams) {
   if (!manifest) return;
   const id = ++requestId;
   const region = target?.region || byId('region').value;
@@ -217,7 +217,8 @@ async function search(target, view = true, focusMap = false) {
       if (row) reportPoint = { centre: row.slice(1, 3), label: row[0], gridId: row[0] };
     }
     byId('build-report').disabled = !reportPoint;
-    mobile(reportPoint?.centre,region);
+    mobile(reportPoint?.centre,region,roadParams?.get('mobile'),
+      !!reportPoint?.centre && !!roadParams?.has('mobile'),roadParams);
     byId('workspace').hidden = false;
     map?.invalidateSize({pan:false});
     updateMatches(rows);
@@ -499,8 +500,7 @@ try {
     unmatched(error);
     target = undefined;
   }
-  if (target !== undefined) await search(target);
-  if(params.has('mobile')) mobile(reportPoint?.centre,activeRegion,params.get('mobile'),true);
+  if (target !== undefined) await search(target,true,false,params);
   if (params.get('report') === '1') {
     const row = params.has('reportGrid') ? reportRows?.find(item => item[0] === params.get('reportGrid')) : undefined;
     openReport(row, false);
