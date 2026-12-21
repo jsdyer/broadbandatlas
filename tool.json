@@ -1,7 +1,7 @@
 {
   "id": "broadbandatlas",
   "title": "Broadband Atlas",
-  "description": "Compare mobile providers on nearby road segments, export matching listings and follow changes in broadband coverage by community.",
+  "description": "Compare two mobile providers along Highway 101 or on nearby roads. Follow changes in broadband coverage by community.",
   "category": "liminal-tools",
   "tags": [
     "ised",
@@ -19,7 +19,10 @@
     "wireless",
     "ISP Roads",
     "mobile provider comparison",
-    "ISP Roads history"
+    "ISP Roads history",
+    "Highway 101",
+    "Nova Scotia",
+    "route comparison"
   ],
   "icon": "network",
   "url": "/broadbandatlas/",
@@ -28,7 +31,7 @@
   "access": "browser",
   "data_info": {
     "mode": "snapshot",
-    "detail": "ISED lists Mobile Wireless providers by road segment, with regional file totals by edition. Grid cells show broadband and project estimates. The U.S. map shows FCC residential availability by state, area, technology and speed.",
+    "detail": "ISED lists Mobile Wireless providers by road segment, with regional file totals by edition. Grid cells show broadband and project estimates. The U.S. map shows FCC residential availability by state, area, technology and speed. Nova Scotia’s road network supplies the Highway 101 route.",
     "cadence": "Monthly"
   }
 }

@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en-CA">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Compare mobile providers along Highway 101 in Nova Scotia · Broadband Atlas</title>
+  <meta name="description" content="Follow Highway 101 from Lower Sackville to Yarmouth. Compare mobile listings by provider and see which stretches a second plan adds.">
+  <link rel="canonical" href="https://coolcode.ca/broadbandatlas/highway-101/">
+  <link rel="stylesheet" href="./strip.css">
+  <script type="module" src="./drive.mjs"></script>
+  <script defer src="/assets/tool-metrics.js" referrerpolicy="no-referrer"></script>
+</head>
+<body>
+<header><nav><a href="../">← Broadband Atlas</a><a href="https://coolcode.ca/">CoolCode.ca</a></nav></header>
+<main>
+  <section class="intro">
+    <div><div class="kicker">Nova Scotia &nbsp; / &nbsp; Highway 101</div>
+    <h1>What would a second<br> <em>carrier add?</em></h1>
+    <p>Compare mobile listings along the drive from Lower Sackville to Yarmouth. A listing cannot tell you how many bars you’ll see.</p></div>
+    <figure>
+      <svg viewBox="0 0 340 184" role="img" aria-label="Highway 101 follows the Annapolis Valley then bends south from Digby to Yarmouth.">
+        <path id="trace" stroke="#83deeb" stroke-width="3" stroke-linecap="round" fill="none"/>
+        <g id="places"></g><circle id="pin" r="6" fill="#ffba56" stroke="#101d27" stroke-width="2" visibility="hidden"/>
+      </svg>
+      <figcaption id="place-caption">Route shape from provincial road data</figcaption>
+    </figure>
+  </section>
+  <p id="notice" role="status">Reading the Highway 101 records…</p>
+  <div id="plan" hidden>
+    <div class="controls">
+      <label>Direction<select id="direction"><option value="WB">West · To Yarmouth</option><option value="EB">East · To Lower Sackville</option></select></label>
+      <label>Primary provider<select id="first"></select></label>
+      <button type="button" id="swap" aria-label="Swap providers">⇄ <span>Swap</span></button>
+      <label>Second provider<select id="second"></select></label>
+    </div>
+    <div class="answer" role="status"><div><span id="added-label"></span><strong id="added"></strong></div><div><span id="gap-label"></span><strong id="long"></strong></div><div><span>Longest stretch missing both</span><strong id="pair"></strong></div></div>
+    <section class="chart">
+      <div class="row"><h2>Along the highway</h2><strong id="scope"></strong></div>
+      <div id="strip" role="img"></div><div id="ticks"></div>
+      <div id="legend" role="group" aria-label="Filter stretches by listing"></div>
+      <div class="row"><p id="known"></p><button id="all">Show all stretches</button></div>
+    </section>
+    <div class="row"><h2 id="heading">Route details</h2><div class="actions"><button id="csv">Save CSV</button><button id="print">Print route</button><a id="share">Link to this view</a></div></div>
+    <p class="tip">Distances start at the selected end. Select a stretch to see it on the route above. Open its first matched road in the detailed map.</p>
+    <ol id="stretches"></ol>
+    <p id="empty"></p><button id="more">Show 15 more</button>
+    <details>
+      <summary>Compare with your own Signal Walk reading</summary>
+      <p>Choose a stretch in the list and open a <a href="../../signalwalk/">Signal Walk</a> JSON report you recorded there. Its time zero is the alignment point you chose, or the recording start. Location and carrier names aren’t in the report. Check the location yourself.</p>
+      <label>Local report <input type="file" id="observation" accept=".json,application/json"></label>
+      <p id="observation-result" role="status"></p>
+      <p>We show the nearest serving-cell reading within 15 seconds of zero for each walk. A measurement describes one device at one time. The report stays in this tab and is excluded from exports, printing and links.</p>
+    </details>
+    <details id="methods"><summary>Dates, matching rules and unknown stretches</summary>
+      <p id="edition"></p>
+      <p>The provincial centreline runs from the Bedford Highway connection in Lower Sackville to the junction near the Yarmouth end of Highway 101. Each direction follows its own one-way links and shares two-way sections. Exit numbers mark selected ramp junctions. Ramps themselves are excluded.</p>
+      <p>Tiny stretches are widened to two pixels in the strip for visibility. The table and CSV use the underlying distances. For each 25 m interval we look for an ISED road within about 12 m of its midpoint and aligned within 20°. If two nearly equidistant lines disagree about providers, or none matches, the interval is unknown. An absent ISED road can reflect missing data or a changed alignment. Unknowns break all streaks. Short differences are approximate and parallel roads can still be confused.</p>
+      <p>“Neither” means at least one other provider lists a matched road. All names come from the Mobile Wireless layer. Networks can share equipment. These records do not establish signal strength, roaming, network generation or independent backup service.</p>
+    </details>
+  </div>
+</main>
+<footer>Contains information licensed under the <a href="https://open.canada.ca/en/open-government-licence-canada">Open Government Licence – Canada</a> and the <a href="https://novascotia.ca/opendata/licence.asp">Nova Scotia Open Government Licence</a>.
+  <p><a href="https://open.canada.ca/data/en/dataset/00a331db-121b-445d-b119-35dbbe3eedd9/resource/49dbc541-227e-4462-9bf9-b50f60053e44">ISED ISP Roads</a> · <a href="https://data.novascotia.ca/Roads-Driving-and-Transport/Nova-Scotia-Road-Network-NSRN-/484g-adjn">Nova Scotia Road Network</a> · <a href="https://github.com/jsdyer/broadbandatlas">Source code</a></p>
+</footer>
+</body></html>

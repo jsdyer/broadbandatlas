@@ -1,11 +1,22 @@
 # Broadband Atlas
 
 <!-- coolcode:guide -->
+Follow Highway 101 between Lower Sackville and Yarmouth. Swap carriers to see what a second plan would add. Unmatched intervals break every gap.
 Try Margaretsville, NS to compare Eastlink and Rogers within 1.5 km. Choose roads listing both providers or just one of the pair. The ISP Roads file groups mobile generations together and leaves speed blank. Regional totals compare dated exports.
 Try Halifax, NS or Langley, BC. For coordinates, check the province. If a search returns no cells we offer nearby regions based on the public community list. Build a location report to compare coverage, nearby projects, spectrum records and provincial pricing. Grid-centre distances and area coverage estimates do not confirm service or speeds at a particular address.
 Open a grid cell to follow its reported 50/10 coverage band across saved map editions. The first edition is a baseline.
 On the U.S. map, compare the percentage of residential units with reported fixed broadband. Choose a speed, technology and state. Switch between rural and urban areas, or inspect the original provider filing counts. Follow the FCC map for availability at an address.
 <!-- /coolcode:guide -->
+
+## Follow Highway 101
+
+[Compare two carriers along Highway 101](https://coolcode.ca/broadbandatlas/highway-101/). Select a direction and primary provider. The second-only group gives the added listed length. Filter and print or export the table, or visit an individual road. A local Signal Walk JSON report can be attached to the selected stretch for a manual comparison only. Its relative times provide no location. It stays in memory and is excluded from links, CSV and print.
+
+The 3 December 2026 ISED snapshot matched 300,764 of 308,789 m westbound. Eastlink lacked a listing for 2,200 m of matched road, with a longest stretch of 550 m. Rogers listed those stretches. The remaining 8,025 m have no unambiguous match. Eastbound the comparable totals are 301,930 of 308,755 m, with 2,175 m added by Rogers. These are approximations of provider listings, not measured coverage.
+
+The fixed provincial line comes from [Nova Scotia Road Network](https://data.novascotia.ca/Roads-Driving-and-Transport/Nova-Scotia-Road-Network-NSRN-/484g-adjn), dated 5 December 2026, under the [Nova Scotia Open Government Licence](https://novascotia.ca/opendata/licence.asp). To rebuild it, download JSON from /resource/484g-adjn.json with the SoQL filter `street like 'Highway 101%'` and limit 50000. Call `scripts.highway101.reference(path, 'YYYY-MM-DD')` after reviewing the mainline, direction and exit connections. Endpoint joins are rounded to five decimals. Both directions use the provincial one-way attributes. At Exit 5 the off-ramp joins about 44.27 km westbound and 263.40 km eastbound from the respective origins. Ramps are excluded.
+
+Every build samples the reference line every 25 m against the current ISED tiles. Candidates must align within about 20 degrees and 12 m. Conflicting providers within 2 m of the best distance are unresolved. Short stretches, junctions and close parallel roads carry extra uncertainty. Each record stores the first sampled position. The dated fallback and comparison baseline is in web/highway-101/baseline.json. Changes use only overlapping matched lengths on the same reference line.
 
 ## Compare two mobile providers
 

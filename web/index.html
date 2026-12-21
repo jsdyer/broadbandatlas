@@ -14,7 +14,7 @@
 <script defer src="./feature-route.js"></script></head>
 <body>
 <header><nav aria-label="Site"><a href="https://coolcode.ca/"><strong>&gt;_</strong> CoolCode</a><a href="https://github.com/jsdyer/broadbandatlas">Source ↗</a></nav></header>
-<nav class="tool-views" aria-label="Tool views"><a href="./" aria-current="page">Canadian map</a><a href="./us-editions/">U.S. map</a></nav>
+<nav class="tool-views" aria-label="Tool views"><a href="./" aria-current="page">Canadian map</a><a href="./highway-101/">Highway 101 · mobile coverage</a><a href="./us-editions/">U.S. map</a></nav>
 <main>
   <section class="intro">
     <h1>Canadian internet <span>coverage map</span></h1>
@@ -51,6 +51,7 @@
   </form>
   <details id="mobile" class="panel">
     <summary>Which mobile providers list the same roads?</summary>
+    <p><a href="./highway-101/">Follow Highway 101 in Nova Scotia</a> to compare two providers over the drive, kilometre by kilometre.</p>
     <p id="road-prompt">Choose a community, coordinates or a grid above. Try <a data-road-example href="#region=NS&amp;lat=45.04708&amp;lon=-65.06342&amp;mobile=606760&amp;first=Eastlink&amp;second=Rogers">Margaretsville, NS</a>, <a href="#region=BC&amp;lat=49.1044&amp;lon=-122.6668&amp;mobile=14886077&amp;first=Telus&amp;second=Freedom+Mobile" data-road-example>Langley</a> or <a href="#region=NS&amp;lat=44.6475&amp;lon=-63.5752&amp;mobile=736705&amp;first=Bell&amp;second=Eastlink" data-road-example>Halifax</a>.</p>
     <div id="road-body" hidden>
       <p>These are provider listings for roughly 250-metre road segments. ISED groups mobile service under “Mobile Wireless”. The file gives no LTE or 5G split, speed or signal strength. A listing cannot guarantee reception indoors or at an address.</p>

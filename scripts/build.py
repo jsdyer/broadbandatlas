@@ -3,6 +3,7 @@
 import argparse
 from editions import publish
 import roads
+import highway101
 import road_editions
 import fcc_editions
 from collections import defaultdict
@@ -239,6 +240,7 @@ def main():
         meta = roads.tiles(road_archive, mobile, REGIONS, work.resolve())
         meta['editions'] = road_editions.publish(meta, ROOT / 'history' / 'mobile.json', options.retain)
         write_json(mobile / 'index.json', meta)
+        highway101.publish(output, mobile, meta)
         render_landing(output)
         vendor(inputs[2], output)
         if options.output.exists():
