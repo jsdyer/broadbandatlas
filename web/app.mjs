@@ -170,6 +170,8 @@ function openReport(row, focus = true) {
 }
 
 function clearResults() {
+  byId('closest').hidden = true;
+  byId('closest').replaceChildren();
   report.clear();
   byId('build-report').disabled = true;
   byId('export').disabled = true;
@@ -246,7 +248,6 @@ async function search(target, view = true, focusMap = false, roadParams) {
         }).addTo(area);
       } else if (selected?.id && matches.length) {
         map.setView(matches[0].row.slice(1, 3), 11);
-        showDetail(matches[0]);
       } else {
         map.setView(...regionView[region]);
       }
@@ -254,9 +255,9 @@ async function search(target, view = true, focusMap = false, roadParams) {
     remember();
     queueMap();
     if (focusMap && matches.length) {
-      const heading = byId('map-title');
+      const heading = byId(byId('closest').hidden ? 'map-title' : 'closest');
       heading.focus({preventScroll: true});
-      heading.scrollIntoView({block: 'start'});
+      heading.scrollIntoView({block: 'nearest'});
     }
   } catch (error) {
     if (id !== requestId) return;
@@ -266,6 +267,9 @@ async function search(target, view = true, focusMap = false, roadParams) {
 
 function updateMatches(rows) {
   const current = selection();
+  const count = [current.band, current.tech, current.fund].filter(Boolean).length;
+  byId('filter-options').querySelector('summary').textContent =
+    `${activeRegion} · ${current.radius} km · ${count ? count + ' active filter' + (count === 1 ? '' : 's') : 'More filters'}`;
   matches = filterRows(rows, current, manifest.services);
   page = 0;
   byId('count').textContent = `${number.format(matches.length)} cells`;
@@ -280,8 +284,33 @@ function updateMatches(rows) {
   byId('status').textContent = `${scope} · ${number.format(matches.length)} of ${number.format(rows.length)} regional cells`;
   byId('detail').replaceChildren(el('p', 'Select a map point or a grid result to inspect reported coverage, providers, and funding.'));
   focusLayer?.clearLayers();
+  if (selected && matches.length) {
+    showDetail(matches[0]);
+    showClosest(matches[0]);
+  }
   renderProfile();
   renderPage();
+}
+
+// filterRows orders matching cells by centre distance for community searches.
+function showClosest({row, km}) {
+  const box = byId('closest');
+  const local = km === null ? row[0] : `Nearest match to ${selected.label} · ${km.toFixed(1)} km`;
+  const providers = new Set(row[5].map(index => manifest.services[index][0]));
+  const title = el('h2', local);
+  const estimate = el('p');
+  estimate.append(badge(row));
+  if (row[3] != null && row[3] !== 5) estimate.append(' of households at 50/10 Mbps');
+  const details = el('button', `${providers.size} listed provider${providers.size === 1 ? '' : 's'} · Grid details`);
+  details.type = 'button';
+  details.onclick = () => {
+    showDetail(matches[0]);
+    byId('inspect-title').focus();
+    byId('inspect-title').scrollIntoView({block:'start'});
+  };
+  const note = el('small', `ISED estimate · ${row[0]} · ~25 km². Confirm service at your address with a provider.`);
+  box.replaceChildren(title, estimate, details, note);
+  box.hidden = false;
 }
 
 function renderProfile() {
@@ -401,10 +430,12 @@ function showDetail(hit) {
     });
     timeline.append(el('p',editions.length===1?'First saved map. Future checks will appear here when the map changes.':'A map revision cannot establish when service began.'),link('./data/'+file+'.json','Regional history (JSON)'));
   }).catch(()=>timeline.textContent='Cell history is unavailable.');
-  byId('detail').replaceChildren(heading, facts, timeline, el('h4', 'Provider technologies'),
+  const historyPanel = el('details');
+  historyPanel.append(el('summary', 'Coverage history'), timeline);
+  byId('detail').replaceChildren(heading, facts, el('h4', 'Provider technologies'),
     listed.children.length ? listed : el('p', 'No provider technologies listed for this cell.'),
     el('h4', 'Mapped project layers'),
-    projects.children.length ? projects : el('p', 'No project layers listed for this cell.'), reportButton, roadButton, references);
+    projects.children.length ? projects : el('p', 'No project layers listed for this cell.'), reportButton, roadButton, historyPanel, references);
 }
 
 function exportRows() {
@@ -486,7 +517,7 @@ try {
     const field = byId(key);
     if ([...field.options].some(item => item.value === params.get(key))) field.value = params.get(key);
   }
-  byId('filter-options').open = ['coverage', 'tech', 'fund'].some(key => byId(key).value !== '');
+  byId('filter-options').open = byId('radius').value !== '35' || ['coverage', 'tech', 'fund'].some(key => byId(key).value !== '');
   byId('controls').disabled = false;
   startMap();
   let target = null;

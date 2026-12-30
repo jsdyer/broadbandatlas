@@ -213,3 +213,40 @@ footer { padding: 16px 0 28px; border-top: 1px solid var(--line); display: flex;
  #road-editions tbody th{background:#24364b;color:var(--accent)}
  #road-editions tr+tr{margin-top:10px}
 }
+
+/* Keep the lookup and the selected cell together on narrow screens. */
+.canada .tool-views { width:min(100% - 36px,1320px); margin-block:6px; gap:1rem; font-size:.9rem; }
+.coverage-intro { padding:12px 0 18px; }
+.coverage-intro h1 { font-size:clamp(1.6rem,3.2vw,2.3rem); line-height:1.1; letter-spacing:-.035em; }
+.coverage-intro p { margin-top:5px; line-height:1.35; }
+#controls { grid-template-columns:minmax(0,1fr) auto; align-items:end; gap:10px; }
+#controls :is(input,select) { width:100%; min-width:0; font-size:1rem; }
+#controls button { min-height:44px; }
+.area-examples { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); }
+.area-examples button { overflow-wrap:anywhere; }
+#filter-options { color:var(--accent); padding:5px 0; }
+#filter-options label { color:#e9f0fb; }
+.search-tools { font-size:.84rem; }
+.search-tools button { padding:6px 9px; }
+#closest { margin-top:12px; background:#102d35; border-left:4px solid var(--accent); padding:14px; overflow-wrap:anywhere; scroll-margin:12px; }
+#closest h2 { font-size:1rem; }
+#closest p { margin:8px 0; }
+#closest .badge { font-size:1.3rem; }
+#closest button { color:var(--accent); min-height:44px; }
+#closest small { display:block; color:#bfd6de; margin-top:8px; line-height:1.4; }
+#editions, #detail details { padding:14px; margin-block:12px; line-height:1.5; }
+#detail details { padding-inline:0; }
+#detail button { margin:6px 6px 0 0; }
+#detail summary, #editions summary { color:var(--accent); cursor:pointer; }
+#inspect-title { scroll-margin-top:20px; }
+@media(max-width:560px) {
+  .canada .tool-views { width:calc(100% - 22px); }
+  .filters { padding:12px; }
+  #controls { grid-template-columns:minmax(0,1fr); }
+  .area-examples button { padding:8px; font-size:.9rem; }
+  .example-result { font-size:.76rem; }
+  .search-tools { gap:5px; }
+}
+.coverage-intro { display:flow-root; }
+.coverage-intro svg { float:right; margin-left:8px; color:var(--accent); width:clamp(56px,17vw,86px); height:auto; }
+.search-tools { margin-top:10px; }

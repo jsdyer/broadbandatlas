@@ -6,52 +6,56 @@
   <meta name="description" content="Search ISED’s Canadian internet coverage map by community. See estimated 50/10 Mbps household coverage, listed providers and broadband projects in your area.">
   <title>Canadian internet coverage map by community | Broadband Atlas</title>
   <link rel="stylesheet" href="./leaflet.css">
-  <link rel="stylesheet" href="./style.css?v=road-comparison">
+  <link rel="stylesheet" href="./style.css?v=coverage-first">
   <script defer src="./leaflet.js"></script>
-  <script type="module" src="./app.mjs?v=road-comparison"></script>
+  <script type="module" src="./app.mjs?v=coverage-first"></script>
 <script defer src="/assets/tool-metrics.js" referrerpolicy="no-referrer"></script>
 <link rel="canonical" href="https://coolcode.ca/broadbandatlas/">
 <script defer src="./feature-route.js"></script></head>
-<body>
-<header><nav aria-label="Site"><a href="https://coolcode.ca/"><strong>&gt;_</strong> CoolCode</a><a href="https://github.com/jsdyer/broadbandatlas">Source ↗</a></nav></header>
-<nav class="tool-views" aria-label="Tool views"><a href="./" aria-current="page">Canadian map</a><a href="./highway-101/">Highway 101 · mobile coverage</a><a href="./us-editions/">U.S. map</a></nav>
+<body class="canada">
+<nav class="tool-views" aria-label="Tool views"><a href="./" aria-current="page">Canada</a><a href="./highway-101/">Highway 101</a><a href="./us-editions/">U.S. map</a></nav>
 <main>
-  <section class="intro">
-    <h1>Canadian internet <span>coverage map</span></h1>
-    <p>Search a community to see listed providers and the share of households where 50 Mbps download and 10 Mbps upload are available. ISED estimates coverage for 25 km² grid cells. <a data-road-example href="#region=NS&amp;lat=45.04708&amp;lon=-65.06342&amp;mobile=606760&amp;first=Eastlink&amp;second=Rogers">Compare Eastlink and Rogers in Margaretsville, NS</a>, try the <a href="#region=BC&amp;lat=49.1044&amp;lon=-122.6668&amp;mobile=14886077&amp;first=Telus&amp;second=Freedom+Mobile" data-road-example>Langley mobile provider comparison</a> or the <a href="#region=NS&amp;lat=44.6475&amp;lon=-63.5752&amp;mobile=736705&amp;first=Bell&amp;second=Eastlink" data-road-example>Halifax example</a>. Confirm address service with the provider.</p>
-    <p id="vintage" class="small">{{SNAPSHOT_SCOPE}}</p>
+  <section class="intro coverage-intro">
+    <svg viewBox="0 0 92 76" width="86" height="70" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M4 67h84M29 67l17-46 17 46-28-16 19-10H38l19 10-28 16" />
+      <circle cx="46" cy="20" r="4" fill="currentColor"/>
+      <path d="M36 10a14 14 0 0 0 0 20m20 0a14 14 0 0 0 0-20M29 3a24 24 0 0 0 0 34m34 0a24 24 0 0 0 0-34" stroke="#87d69a"/>
+    </svg>
+    <h1>Internet <span>coverage</span></h1>
+    <p>Find local providers and 50/10 Mbps coverage in Canada.</p>
   </section>
-  <details id="editions" class="panel"><summary>Has the coverage map changed?</summary><p>Each monthly check keeps a new edition when the map dates or coverage bands change. Select a grid cell for its history. A higher band can reflect revised estimates or boundaries. Only a provider can confirm an activation date.</p><div id="edition-list"></div><a href="./data/editions.json">Dates, counts and archive fingerprints (JSON)</a></details>
   <form id="search" class="panel filters" aria-label="Broadband search">
     <noscript><p>Enable JavaScript to search the map or open the <a href="https://open.canada.ca/data/en/dataset/00a331db-121b-445d-b119-35dbbe3eedd9">ISED broadband dataset</a>.</p></noscript>
     <fieldset id="controls" disabled>
-      <div class="actions area-examples" role="group" aria-label="Explore a community">
-        <button type="button" id="langley">Explore Langley, BC<span class="example-result">{{LANGLEY_RESULT}}</span></button>
-        <button type="button" id="halifax">Explore Halifax, NS<span class="example-result">{{HALIFAX_RESULT}}</span></button>
-      </div>
-      <label>Province or territory<select id="region"></select></label>
       <label>Community, coordinates or grid ID<input id="location" type="search" placeholder="Halifax, NS or 44.65, -63.58" autocomplete="off" maxlength="100" list="places"><datalist id="places"></datalist></label>
-      <label>Search radius (km)<select id="radius"><option>15</option><option selected>35</option><option>75</option><option>150</option><option>300</option></select></label>
-      <details id="filter-options" class="more-filters"><summary>Filter by coverage, technology or project</summary>
+      <button type="submit" class="primary">Find coverage</button>
+      <div class="actions area-examples" role="group" aria-label="Explore a community">
+        <button type="button" id="langley">Langley, BC<span class="example-result">{{LANGLEY_RESULT}}</span></button>
+        <button type="button" id="halifax">Halifax, NS<span class="example-result">{{HALIFAX_RESULT}}</span></button>
+      </div>
+      <details id="filter-options" class="more-filters"><summary>Region, radius &amp; filters</summary>
         <div class="filter-grid">
+      <label>Province or territory<select id="region"></select></label>
+      <label>Search radius (km)<select id="radius"><option>15</option><option selected>35</option><option>75</option><option>150</option><option>300</option></select></label>
       <label>Households with 50/10 Mbps<select id="coverage"><option value="">Any coverage band</option></select></label>
       <label>Listed provider technology<select id="tech"><option value="">Any technology</option></select></label>
       <label>Project layer<select id="fund"><option value="">Any project status</option><option value="any">Any mapped project</option><option value="none">No project listed</option></select></label>
         </div>
       </details>
-      <div class="actions">
-        <button type="submit" class="primary">Find coverage</button>
+    </fieldset>
+    <section id="closest" tabindex="-1" hidden aria-label="Coverage estimate"></section>
+    <p id="status" role="status">Loading Canadian broadband data…</p>
+    <div class="actions" id="location-options"></div>
+      <div class="actions search-tools">
         <button type="button" id="clear">Clear location</button>
         <button type="button" id="export" disabled>Export filtered CSV</button>
         <button type="button" id="build-report" disabled>Build location report</button>
       </div>
-    </fieldset>
-    <p id="status" role="status">Loading Canadian broadband data…</p>
-    <div class="actions" id="location-options"></div>
   </form>
   <details id="mobile" class="panel">
     <summary>Which mobile providers list the same roads?</summary>
     <p><a href="./highway-101/">Follow Highway 101 in Nova Scotia</a> to compare two providers over the drive, kilometre by kilometre.</p>
+    <p><a data-road-example href="#region=NS&amp;lat=45.04708&amp;lon=-65.06342&amp;mobile=606760&amp;first=Eastlink&amp;second=Rogers">Compare Eastlink and Rogers in Margaretsville, NS</a>, try the <a href="#region=BC&amp;lat=49.1044&amp;lon=-122.6668&amp;mobile=14886077&amp;first=Telus&amp;second=Freedom+Mobile" data-road-example>Langley mobile provider comparison</a> or the <a href="#region=NS&amp;lat=44.6475&amp;lon=-63.5752&amp;mobile=736705&amp;first=Bell&amp;second=Eastlink" data-road-example>Halifax example</a>.</p>
     <p id="road-prompt">Choose a community, coordinates or a grid above. Try <a data-road-example href="#region=NS&amp;lat=45.04708&amp;lon=-65.06342&amp;mobile=606760&amp;first=Eastlink&amp;second=Rogers">Margaretsville, NS</a>, <a href="#region=BC&amp;lat=49.1044&amp;lon=-122.6668&amp;mobile=14886077&amp;first=Telus&amp;second=Freedom+Mobile" data-road-example>Langley</a> or <a href="#region=NS&amp;lat=44.6475&amp;lon=-63.5752&amp;mobile=736705&amp;first=Bell&amp;second=Eastlink" data-road-example>Halifax</a>.</p>
     <div id="road-body" hidden>
       <p>These are provider listings for roughly 250-metre road segments. ISED groups mobile service under “Mobile Wireless”. The file gives no LTE or 5G split, speed or signal strength. A listing cannot guarantee reception indoors or at an address.</p>
@@ -99,7 +103,7 @@
       <ul class="legend" id="legend" aria-label="Coverage bands"></ul>
     </section>
     <section class="panel inspector" aria-labelledby="inspect-title">
-      <div class="heading"><h2 id="inspect-title">Grid details</h2></div>
+      <div class="heading"><h2 id="inspect-title" tabindex="-1">Grid details</h2></div>
       <div id="detail" aria-live="polite"><p>Select a map point or a grid result to inspect reported coverage, providers, and funding.</p></div>
     </section>
     <section class="panel results-panel" aria-labelledby="results-title">
@@ -114,10 +118,15 @@
       <div class="pager"><button id="prev" disabled>Previous</button><span class="small" id="page"></span><button id="next" disabled>Next</button></div>
     </section>
   </div>
+  <details id="editions" class="panel"><summary>Has the coverage map changed?</summary>
+    <p id="vintage" class="small">{{SNAPSHOT_SCOPE}}</p>
+    <p>Each monthly check keeps a new edition when the map dates or coverage bands change. Select a grid cell for its history. A higher band can reflect revised estimates or boundaries. Only a provider can confirm an activation date.</p><div id="edition-list"></div><a href="./data/editions.json">Dates, counts and archive fingerprints (JSON)</a></details>
   <p class="notice">ISED reports estimated coverage bands for households grouped into cells of roughly 25 km². A mapped provider or project may apply to only part of a cell. Check address availability with providers and project status with the funding agency.</p>
 
 </main>
 <footer>
+  <a href="https://coolcode.ca/"><strong>&gt;_</strong> CoolCode</a>
+  <a href="https://github.com/jsdyer/broadbandatlas">Source ↗</a>
   <a href="https://open.canada.ca/data/en/dataset/00a331db-121b-445d-b119-35dbbe3eedd9">ISED National Broadband Data</a>
   <a href="https://open.canada.ca/data/en/dataset/4129e42c-bfa6-40f1-9b2a-19dc04136bb4">Canadian hex grid</a>
   <a href="https://open.canada.ca/en/open-government-licence-canada">Open Government Licence – Canada</a>
